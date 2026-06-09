@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>belajar javascript</h1>
+    <script>
+function myGame() {
+    let yourName = prompt("Siapa nama kamu?");
+    if (!yourName || yourName.trim() === "") yourName = "Pemain";
+    alert("Halo, " + yourName + "! Selamat datang di kuis matematika.");
+
+    // Fitur tambahan: Pilih level kesulitan
+    let level = prompt("Pilih level kesulitan:\n1 = Easy\n2 = Medium\n3 = Hard\n\nMasukkan angka (1/2/3):");
+
+    let soal = [];
+    if (level == 1) {
+        soal = [
+            { soal: "2 + 2 = ?", jawaban: 4 },
+            { soal: "5 + 3 = ?", jawaban: 8 }
+        ];
+        alert("Level: EASY 🟢 - Soal penjumlahan dasar");
+    } else if (level == 2) {
+        soal = [
+            { soal: "9 * 12 = ?", jawaban: 108 },
+            { soal: "144 / 12 = ?", jawaban: 12 }
+        ];
+        alert("Level: MEDIUM 🟡 - Soal perkalian & pembagian");
+    } else {
+        soal = [
+            { soal: "17 * 13 = ?", jawaban: 221 },
+            { soal: "256 / 16 = ?", jawaban: 16 }
+        ];
+        alert("Level: HARD 🔴 - Soal sulit, semangat!");
+    }
+
+    let lanjut = confirm("Siap bermain, " + yourName + "?");
+    if (!lanjut) { alert(yourName + " berhenti bermain. Sampai jumpa!"); return; }
+
+    let skor = 0;
+
+    for (let i = 0; i < soal.length; i++) {
+        let jawaban = prompt(yourName + ", soal " + (i+1) + ": " + soal[i].soal);
+        if (jawaban == soal[i].jawaban) {
+            skor++;
+            alert("Benar! Skor: " + skor);
+        } else {
+            alert("Salah! Jawaban: " + soal[i].jawaban + ". Game over!");
+            return;
+        }
+    }
+
+    alert("Hore! Semua benar, " + yourName + "! Skor akhir: " + skor + "/" + soal.length + " 🎉");
+}
+    </script>
+    <button onclick="myGame()">Mulai Main</button>
+</body>
+</html>
